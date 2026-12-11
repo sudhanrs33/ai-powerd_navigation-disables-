@@ -1,0 +1,44 @@
+services:
+  - type: web
+    name: naviguide-api
+    runtime: node
+    plan: free
+    rootDir: server
+    branch: main
+    autoDeployTrigger: commit
+    buildCommand: "npm install --include=dev && npx prisma generate && npx prisma db push && npm run build"
+    startCommand: "npm start"
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "10000"
+      - key: DB_DRIVER
+        value: postgres
+      - key: DATABASE_URL
+        fromDatabase:
+          name: naviguide-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_ORIGIN
+        sync: false # Set to your Vercel frontend URL, e.g. https://your-app.vercel.app
+      - key: OSRM_BASE_URL
+        value: https://router.project-osrm.org
+      - key: NOMINATIM_BASE_URL
+        value: https://nominatim.openstreetmap.org
+      - key: PHOTON_BASE_URL
+        value: https://photon.komoot.io
+      - key: OVERPASS_BASE_URL
+        value: https://overpass-api.de/api/interpreter
+      - key: GEMINI_API_KEY
+        sync: false # Set your Google Gemini API key securely in Render dashboard
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+
+databases:
+  - name: naviguide-db
+    databaseName: naviguide
+    user: naviguide
+    plan: free

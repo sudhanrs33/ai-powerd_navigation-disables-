@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    container_name: naviguide-postgis
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: naviguide
+      POSTGRES_PASSWORD: naviguide_dev_password
+      POSTGRES_DB: naviguide
+    ports:
+      - "5432:5432"
+    volumes:
+      - naviguide_pgdata:/var/lib/postgresql/data
+
+volumes:
+  naviguide_pgdata:

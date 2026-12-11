@@ -1,0 +1,16 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ng-bg" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3867FF" />
+      <stop offset="55%" stop-color="#8057F5" />
+      <stop offset="100%" stop-color="#25C9E8" />
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="16" fill="url(#ng-bg)" />
+  <path d="M14 23C14 17.5 18 13.5 23 12.5" stroke="#25C9E8" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M50 23C50 17.5 46 13.5 41 12.5" stroke="#FF9B54" stroke-width="2.5" stroke-linecap="round" />
+  <circle cx="32" cy="53" r="2.6" fill="#12BFA5" />
+  <path d="M32 13C23.7157 13 17 19.7157 17 28C17 38.4 32 50 32 50C32 50 47 38.4 47 28C47 19.7157 40.2843 13 32 13Z" fill="#FFFFFF" />
+  <path d="M32 20.5L34.1 25.9L39.5 28L34.1 30.1L32 35.5L29.9 30.1L24.5 28L29.9 25.9L32 20.5Z" fill="#3867FF" />
+  <circle cx="32" cy="28" r="2.1" fill="#25C9E8" />
+</svg>

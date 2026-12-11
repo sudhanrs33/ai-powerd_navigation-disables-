@@ -1,0 +1,7 @@
+-- Safe additive enum expansion for nearby facility & POI categories
+ALTER TYPE "FacilityCategory" ADD VALUE IF NOT EXISTS 'PUBLIC_TOILET';
+ALTER TYPE "FacilityCategory" ADD VALUE IF NOT EXISTS 'BUS_STOP';
+ALTER TYPE "FacilityCategory" ADD VALUE IF NOT EXISTS 'RAILWAY_STATION';
+ALTER TYPE "FacilityCategory" ADD VALUE IF NOT EXISTS 'COLLEGE';
+ALTER TYPE "FacilityCategory" ADD VALUE IF NOT EXISTS 'RESTAURANT';
+ALTER TYPE "FacilityCategory" ADD VALUE IF NOT EXISTS 'EMERGENCY_SERVICE';

@@ -1,0 +1,46 @@
+name: NAVIGUIDE AI CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: |
+            server/package-lock.json
+            client/package-lock.json
+
+      - name: Install server dependencies
+        run: npm --prefix server ci
+
+      - name: Install client dependencies
+        run: npm --prefix client ci
+
+      - name: Validate Prisma schema & generate client
+        env:
+          DATABASE_URL: postgresql://naviguide:placeholder@localhost:5432/naviguide?schema=public
+        run: |
+          npm --prefix server run prisma:validate
+          npm --prefix server run prisma:generate
+
+      - name: Build server & client production bundles
+        run: npm run build
+
+      - name: Run server integration & security tests
+        run: npm run test:server
+
+      - name: Run client unit tests
+        run: npm run test:client
